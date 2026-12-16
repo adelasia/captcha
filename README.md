@@ -42,7 +42,7 @@ Raising texture LOD bias, for example with NVIDIA Profile Inspector, thins out g
   </tr>
 </table>
 
-The [older, widely used DayZ Captcha mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3450236236) no longer hides its numbers when the bias is raised. This is a separate mod.
+The older, widely used [Anti-NVIDIA Inspector mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3450236236) no longer hides its numbers when texture LOD bias is raised. Captcha is a separate mod whose digits fade out when the bias is raised far enough.
 
 ## Install
 

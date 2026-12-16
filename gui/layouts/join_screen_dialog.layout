@@ -56,7 +56,7 @@ FrameWidgetClass rootFrame {
        hexactsize 1
        vexactsize 1
        scaled 1
-       text "Captcha"
+       text "captcha"
        font "gui/fonts/sdf_MetronBook24"
        "exact text" 1
        "exact text size" 17
