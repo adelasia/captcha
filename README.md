@@ -46,7 +46,7 @@ The older, widely used [Anti-NVIDIA Inspector mod](https://steamcommunity.com/sh
 
 ## Install
 
-This repository contains source code. Build `@captcha` with DayZ Tools (AddonBuilder), or install the packaged mod from [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3760530452).
+This repository contains source code. Build `@captcha` with DayZ Tools (AddonBuilder), or install the packaged mod from [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857223000).
 
 ### Server
 
