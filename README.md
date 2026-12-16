@@ -1,59 +1,33 @@
 # captcha
 
-DayZ captcha mod, blocks bots and NVIDIA Inspector LOD-bias abuse.
+Captcha is a DayZ anti-cheat mod. It asks players for a 2-digit code before they join, and the digits disappear when texture LOD bias is raised.
 
-**License:** [CC BY-NC 4.0](LICENSE.txt)
-
-![Captcha join screen](screenshots/screenshot1.png)
-
----
-
-**Complementary mod:** [obscura](https://github.com/adelasia/obscura) - fullscreen overlay that blocks bots and LOD-bias abuse ingame.
-
----
-
-### False positives
-
-**At default settings, the digits render normally on any common resolution.**
-
-Unlike [obscura](https://github.com/adelasia/obscura)'s fullscreen overlay, captcha has no
-hard invisible/white cutoff - the digit glyphs are a normal texture that just blurs
-progressively as LOD bias increases, then genuinely fades to fully transparent once bias
-pushes far enough.
-
-At default (zero) LOD bias, the natural mip level across common resolutions sits
-comfortably below the fade threshold - no false positives. Triggering the fade
-requires roughly **+1.6** LOD bias at 1280x720 or **+2.6** at 2560x1440 (scales with
-resolution, same as the mod's own on-screen digit size).
-
-**Either way, seeing the digits blur or fade means abnormal texture LOD is active.**
-
----
+**Tested on DayZ 1.30.164.484** at 3840x2160, with Captcha as the only mod on the server and client. The digits were clear at default texture LOD bias and hidden at +3.5 in the test setup.
 
 ## How it works
 
-- On connect, the client shows a 2-digit captcha before joining.
-- Three attempts per session, correct answer required to continue.
-- Captcha is shown once per game session until the client is restarted.
-
-`LOD sensitivity varies by resolution; lower res needs less LOD bias, higher res needs more.`
+- On connect, the client shows a 2-digit code before joining.
+- Players type it with the on-screen keypad or the keyboard.
+- A wrong code brings new numbers. After 3 wrong tries, the game quits.
+- The check shows once per game session, until the client restarts.
+- The digits are a normal texture. As texture LOD bias rises, they blur, then fade out, so the code can't be read.
 
 <table>
   <tr>
-    <td width="50%"><img src="screenshots/screenshot1.png" alt="Normal LOD bias" width="100%"/></td>
-    <td width="50%"><img src="screenshots/screenshot2.png" alt="Higher LOD bias" width="100%"/></td>
+    <td width="50%"><img src="screenshots/screenshot1.png" alt="Captcha card with the code 72 visible at default LOD bias" width="100%"/></td>
+    <td width="50%"><img src="screenshots/screenshot2.png" alt="Captcha card with a blank code slip at raised LOD bias" width="100%"/></td>
   </tr>
   <tr>
-    <td align="center"><b>Normal LOD bias (±0)</b></td>
-    <td align="center"><b>Higher LOD bias (around +1.5 or higher)</b></td>
+    <td align="center"><b>Default LOD bias (±0)</b></td>
+    <td align="center"><b>Raised LOD bias (+3.5)</b></td>
   </tr>
 </table>
 
----
+The threshold varies by resolution. If the digits don't show at default bias, please report your resolution, GPU, and driver version in an issue.
 
 ## Why do I need this?
 
-This mod prevents players from using NVIDIA Inspector LOD bias to gain an unfair advantage.
+Raising texture LOD bias, for example with NVIDIA Profile Inspector, thins out grass and ground cover. Players hiding in it become easy to spot.
 
 <table>
   <tr>
@@ -68,45 +42,37 @@ This mod prevents players from using NVIDIA Inspector LOD bias to gain an unfair
   </tr>
 </table>
 
----
+The [older, widely used DayZ Captcha mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3450236236) no longer hides its numbers when the bias is raised. This is a separate mod.
 
 ## Install
 
-This repo is source only - grab the built mod from Steam Workshop, or build it
-yourself from this source using DayZ Tools (AddonBuilder).
+This repository contains source code. Build `@captcha` with DayZ Tools (AddonBuilder), or install the packaged mod from [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3760530452).
 
 ### Server
 
-1. Add `@captcha` to your server mod list (Workshop) or your own built `@captcha` folder.
-2. Place `captcha.bikey` into the server `keys/` folder.
+1. Add `@captcha` to your server's `-mod` list.
+2. Copy `captcha.bikey` from `@captcha/keys/` into the server's `keys/` folder. The signing key was rotated on 2026-12-16, so replace any older `captcha.bikey` or `adelasia.bikey`.
 3. Set `verifySignatures = 2` in `serverDZ.cfg`.
 
 ### Client
 
-1. Subscribe on Steam Workshop **or** build `@captcha` yourself from this source.
-2. Enable `@captcha` in the launcher / DZSA mod list.
+Enable `@captcha` in the DayZ Launcher or DZSA before joining a server that requires it.
 
-A built client folder must include:
+A self-built `@captcha` folder needs:
 
 ```
 @captcha/
   addons/captcha.pbo
   addons/captcha.pbo.captcha.bisign
   keys/captcha.bikey
-  meta.cpp
 ```
-
-> Note: the signing key was rotated on 2026-07-14 - if you have an older
-> `adelasia.bikey` from a previous release, replace it with `captcha.bikey`.
 
 ## Feedback
 
-Report bugs by [opening an issue](https://github.com/adelasia/captcha/issues).
+[Report a bug](https://github.com/adelasia/captcha/issues) or [start a discussion](https://github.com/adelasia/captcha/discussions).
 
-For suggestions, questions, or general chat, [start a discussion](https://github.com/adelasia/captcha/discussions).
-
----
+[Obscura](https://github.com/adelasia/obscura) is a separate, optional companion mod. It was not part of this test.
 
 ## License
 
-Forks and redistributions must credit adelasia and comply with [CC BY-NC 4.0](LICENSE.txt).
+[CC BY-NC 4.0](LICENSE.txt), by adelasia. Forks and redistributions must credit adelasia and comply with the license.

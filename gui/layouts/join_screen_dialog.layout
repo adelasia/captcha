@@ -17,124 +17,129 @@ FrameWidgetClass rootFrame {
    ignorepointer 0
    clipchildren 0
    position 0 0
-  size 0.20672 0.39168
+   size 340 494
    halign center_ref
    valign center_ref
-   hexactpos 0
-   vexactpos 0
-   hexactsize 0
-   vexactsize 0
+   hexactpos 1
+   vexactpos 1
+   hexactsize 1
+   vexactsize 1
    scaled 1
    style blank
    {
-    PanelWidgetClass CaptchaTitleRow {
+    PanelWidgetClass CaptchaCard {
      visible 1
-     ignorepointer 1
+     ignorepointer 0
      clipchildren 0
-    position 0 -0.10
-     size 1 0.22
-     halign center_ref
+     color 0.0941 0.0941 0.0941 0.9412
+     position 0 0
+     size 340 494
+     halign left_ref
      valign top_ref
-     hexactpos 0
-     vexactpos 0
-     hexactsize 0
-     vexactsize 0
-     scaled 1
-     style blank
-     {
-      ImageWidgetClass CaptchaTitleImage {
-       visible 1
-       ignorepointer 1
-       color 0.95 0.95 0.95 0.85
-       position 0 0
-       size 0.78 0.78
-       halign center_ref
-       valign center_ref
-       hexactpos 0
-       vexactpos 0
-       hexactsize 0
-       vexactsize 0
-       scaled 1
-       image0 "set:captcha_title image:title"
-       mode blend
-       "src alpha" 1
-       "clamp mode" clamp
-       "stretch mode" fit_w_center
-       filter 1
-      }
-     }
-    }
-    PanelWidgetClass ChallengeGlyphField {
-     visible 1
-     ignorepointer 1
-     color 0.1 0.1 0.1 0.7
-     position 0 0.118
-     size 0.84 0.44
-     halign center_ref
-     valign top_ref
-     hexactpos 0
-     vexactpos 0
-     hexactsize 0
-     vexactsize 0
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
      scaled 1
      style rover_sim_colorable
      {
-      TextWidgetClass CaptchaPromptLabel {
+      TextWidgetClass CaptchaTitleLabel {
        visible 1
        ignorepointer 1
-       color 1 1 1 1
-      position 0.035 0.51
-      size 0.94 0.12
+       color 0.9098 0.902 0.8824 1
+       position 24 16
+       size 216 24
        halign left_ref
        valign top_ref
-       hexactpos 0
-       vexactpos 0
-       hexactsize 0
-       vexactsize 0
+       hexactpos 1
+       vexactpos 1
+       hexactsize 1
+       vexactsize 1
        scaled 1
-      text "Please enter the numbers shown above."
-      font "gui/fonts/sdf_MetronLight24"
-       "exact text" 0
-      text_proportion 0.72
+       text "Captcha"
+       font "gui/fonts/sdf_MetronBook24"
+       "exact text" 1
+       "exact text size" 17
        "size to text h" 0
        "size to text v" 0
        "text halign" left
        "text valign" center
       }
+      TextWidgetClass TriesLabel {
+       visible 1
+       ignorepointer 1
+       color 0.549 0.5412 0.5216 1
+       position 24 16
+       size 120 24
+       halign right_ref
+       valign top_ref
+       hexactpos 1
+       vexactpos 1
+       hexactsize 1
+       vexactsize 1
+       scaled 1
+       text "3 tries left"
+       font "gui/fonts/sdf_MetronLight24"
+       "exact text" 1
+       "exact text size" 13
+       "size to text h" 0
+       "size to text v" 0
+       "text halign" right
+       "text valign" center
+      }
+      PanelWidgetClass CodeSlip {
+       visible 1
+       ignorepointer 1
+       clipchildren 0
+       color 0.8471 0.8275 0.7765 1
+       position 24 48
+       size 292 96
+       halign left_ref
+       valign top_ref
+       hexactpos 1
+       vexactpos 1
+       hexactsize 1
+       vexactsize 1
+       scaled 1
+       style rover_sim_colorable
+      }
       PanelWidgetClass InputField {
        visible 1
        ignorepointer 0
-       position 0 0.14
-      size 0.936 0.21
-       halign center_ref
-       valign bottom_ref
-       hexactpos 0
-       vexactpos 0
-       hexactsize 0
-       vexactsize 0
+       clipchildren 0
+       color 1 1 1 0.1
+       position 24 150
+       size 292 48
+       halign left_ref
+       valign top_ref
+       hexactpos 1
+       vexactpos 1
+       hexactsize 1
+       vexactsize 1
        scaled 1
-       style blank
+       style rover_sim_colorable
        {
         PanelWidgetClass InputWrap {
          visible 1
          ignorepointer 0
-         color 0 0 0 0
-         position 0 0
-         size 1 1
+         clipchildren 0
+         color 0.0549 0.0549 0.0549 1
+         position 1 1
+         size 290 46
          halign left_ref
          valign top_ref
-         hexactpos 0
-         vexactpos 0
-         hexactsize 0
-         vexactsize 0
+         hexactpos 1
+         vexactpos 1
+         hexactsize 1
+         vexactsize 1
          scaled 1
-         style blank
+         style rover_sim_colorable
          {
           PanelWidgetClass CodeInputRow {
            visible 1
            ignorepointer 1
            position 0 0
-           size 0.99 1
+           size 1 1
            halign center_ref
            valign center_ref
            hexactpos 0
@@ -147,25 +152,62 @@ FrameWidgetClass rootFrame {
             EditBoxWidgetClass CodeDisplay {
              visible 1
              ignorepointer 0
-             color 1 1 1 1
+             color 0.9098 0.902 0.8824 1
              position 0 0
-             size 1 1
+             size 240 26
              halign center_ref
              valign center_ref
-             hexactpos 0
-             vexactpos 0
-             hexactsize 0
-             vexactsize 0
+             hexactpos 1
+             vexactpos 1
+             hexactsize 1
+             vexactsize 1
              scaled 1
+             style blank
              text ""
-             maxchars 2
-             font "gui/fonts/sdf_MetronLight24"
+             font "gui/fonts/sdf_MetronBook24"
              "exact text" 0
-             text_proportion 0.58
-             "size to text h" 0
-             "size to text v" 0
              "text halign" center
              "text valign" center
+            }
+            PanelWidgetClass InputFace {
+             visible 1
+             ignorepointer 1
+             clipchildren 0
+             color 0.0549 0.0549 0.0549 1
+             position 0 0
+             size 290 46
+             halign left_ref
+             valign top_ref
+             hexactpos 1
+             vexactpos 1
+             hexactsize 1
+             vexactsize 1
+             scaled 1
+             style rover_sim_colorable
+             {
+              TextWidgetClass InputValueLabel {
+               visible 1
+               ignorepointer 1
+               color 0.9098 0.902 0.8824 1
+               position 0 0
+               size 1 1
+               halign left_ref
+               valign center_ref
+               hexactpos 0
+               vexactpos 0
+               hexactsize 0
+               vexactsize 0
+               scaled 1
+               text ""
+               font "gui/fonts/sdf_MetronBook24"
+               "exact text" 1
+               "exact text size" 24
+               "size to text h" 0
+               "size to text v" 0
+               "text halign" center
+               "text valign" center
+              }
+             }
             }
            }
           }
@@ -176,78 +218,67 @@ FrameWidgetClass rootFrame {
       TextWidgetClass FailLabel {
        visible 0
        ignorepointer 1
-       color 0.9373 0.1451 0.1451 1
-       position 0 0.03
-       size 0.94 0.1
-       halign center_ref
-       valign bottom_ref
-       hexactpos 0
-       vexactpos 0
-       hexactsize 0
-       vexactsize 0
+       color 0.9412 0.3216 0.302 1
+       position 24 200
+       size 292 26
+       halign left_ref
+       valign top_ref
+       hexactpos 1
+       vexactpos 1
+       hexactsize 1
+       vexactsize 1
        scaled 1
        text ""
        font "gui/fonts/sdf_MetronBook24"
-       "exact text" 0
-       text_proportion 0.8235
+       "exact text" 1
+       "exact text size" 14
        "size to text h" 0
        "size to text v" 0
-       "text halign" center
+       "text halign" left
        "text valign" center
-       "shadow size" 3
-       "shadow color" 0 0 0 1
       }
-     }
-    }
-    PanelWidgetClass AccentLine {
-     visible 1
-     ignorepointer 1
-     color 0.8118 0.1098 0.1333 1
-     position 0 0.569
-     size 0.84 0.005
-     halign center_ref
-     valign top_ref
-     hexactpos 0
-     vexactpos 0
-     hexactsize 0
-     vexactsize 0
-     scaled 1
-     style rover_sim_colorable
-    }
-    PanelWidgetClass ButtonRow {
-     visible 1
-     ignorepointer 0
-     position 0 0.574
-     size 0.84 0.42
-     halign center_ref
-     valign top_ref
-     hexactpos 0
-     vexactpos 0
-     hexactsize 0
-     vexactsize 0
-     scaled 1
-     clipchildren 0
-     style blank
-     {
-      PanelWidgetClass ConfirmButton {
+      TextWidgetClass QuitWarningLabel {
+       visible 0
+       ignorepointer 1
+       color 0.9412 0.3216 0.302 1
+       position 24 200
+       size 292 26
+       halign left_ref
+       valign top_ref
+       hexactpos 1
+       vexactpos 1
+       hexactsize 1
+       vexactsize 1
+       scaled 1
+       text "Quitting is logged and reported."
+       font "gui/fonts/sdf_MetronBook24"
+       "exact text" 1
+       "exact text size" 14
+       "size to text h" 0
+       "size to text v" 0
+       "text halign" left
+       "text valign" center
+      }
+      PanelWidgetClass Key1 {
        visible 1
        ignorepointer 0
-       color 0.1 0.1 0.1 0.7
-       position 0 0
-       size 1 0.22
-       halign center_ref
+       clipchildren 0
+       color 0.149 0.149 0.149 1
+       position 24 230
+       size 92 52
+       halign left_ref
        valign top_ref
-       hexactpos 0
-       vexactpos 0
-       hexactsize 0
-       vexactsize 0
+       hexactpos 1
+       vexactpos 1
+       hexactsize 1
+       vexactsize 1
        scaled 1
        style rover_sim_colorable
        {
-        TextWidgetClass ConfirmButtonLabel {
+        TextWidgetClass Key1Label {
          visible 1
          ignorepointer 1
-         color 1 1 1 1
+         color 0.9098 0.902 0.8824 1
          position 0 0
          size 1 1
          halign left_ref
@@ -257,10 +288,450 @@ FrameWidgetClass rootFrame {
          hexactsize 0
          vexactsize 0
          scaled 1
-         text "continue"
-         font "gui/fonts/sdf_MetronLight24"
-         "exact text" 0
-         text_proportion 0.58
+         text "1"
+         font "gui/fonts/sdf_MetronBook24"
+         "exact text" 1
+         "exact text size" 22
+         "size to text h" 0
+         "size to text v" 0
+         "text halign" center
+         "text valign" center
+        }
+       }
+      }
+      PanelWidgetClass Key2 {
+       visible 1
+       ignorepointer 0
+       clipchildren 0
+       color 0.149 0.149 0.149 1
+       position 124 230
+       size 92 52
+       halign left_ref
+       valign top_ref
+       hexactpos 1
+       vexactpos 1
+       hexactsize 1
+       vexactsize 1
+       scaled 1
+       style rover_sim_colorable
+       {
+        TextWidgetClass Key2Label {
+         visible 1
+         ignorepointer 1
+         color 0.9098 0.902 0.8824 1
+         position 0 0
+         size 1 1
+         halign left_ref
+         valign center_ref
+         hexactpos 0
+         vexactpos 0
+         hexactsize 0
+         vexactsize 0
+         scaled 1
+         text "2"
+         font "gui/fonts/sdf_MetronBook24"
+         "exact text" 1
+         "exact text size" 22
+         "size to text h" 0
+         "size to text v" 0
+         "text halign" center
+         "text valign" center
+        }
+       }
+      }
+      PanelWidgetClass Key3 {
+       visible 1
+       ignorepointer 0
+       clipchildren 0
+       color 0.149 0.149 0.149 1
+       position 224 230
+       size 92 52
+       halign left_ref
+       valign top_ref
+       hexactpos 1
+       vexactpos 1
+       hexactsize 1
+       vexactsize 1
+       scaled 1
+       style rover_sim_colorable
+       {
+        TextWidgetClass Key3Label {
+         visible 1
+         ignorepointer 1
+         color 0.9098 0.902 0.8824 1
+         position 0 0
+         size 1 1
+         halign left_ref
+         valign center_ref
+         hexactpos 0
+         vexactpos 0
+         hexactsize 0
+         vexactsize 0
+         scaled 1
+         text "3"
+         font "gui/fonts/sdf_MetronBook24"
+         "exact text" 1
+         "exact text size" 22
+         "size to text h" 0
+         "size to text v" 0
+         "text halign" center
+         "text valign" center
+        }
+       }
+      }
+      PanelWidgetClass Key4 {
+       visible 1
+       ignorepointer 0
+       clipchildren 0
+       color 0.149 0.149 0.149 1
+       position 24 286
+       size 92 52
+       halign left_ref
+       valign top_ref
+       hexactpos 1
+       vexactpos 1
+       hexactsize 1
+       vexactsize 1
+       scaled 1
+       style rover_sim_colorable
+       {
+        TextWidgetClass Key4Label {
+         visible 1
+         ignorepointer 1
+         color 0.9098 0.902 0.8824 1
+         position 0 0
+         size 1 1
+         halign left_ref
+         valign center_ref
+         hexactpos 0
+         vexactpos 0
+         hexactsize 0
+         vexactsize 0
+         scaled 1
+         text "4"
+         font "gui/fonts/sdf_MetronBook24"
+         "exact text" 1
+         "exact text size" 22
+         "size to text h" 0
+         "size to text v" 0
+         "text halign" center
+         "text valign" center
+        }
+       }
+      }
+      PanelWidgetClass Key5 {
+       visible 1
+       ignorepointer 0
+       clipchildren 0
+       color 0.149 0.149 0.149 1
+       position 124 286
+       size 92 52
+       halign left_ref
+       valign top_ref
+       hexactpos 1
+       vexactpos 1
+       hexactsize 1
+       vexactsize 1
+       scaled 1
+       style rover_sim_colorable
+       {
+        TextWidgetClass Key5Label {
+         visible 1
+         ignorepointer 1
+         color 0.9098 0.902 0.8824 1
+         position 0 0
+         size 1 1
+         halign left_ref
+         valign center_ref
+         hexactpos 0
+         vexactpos 0
+         hexactsize 0
+         vexactsize 0
+         scaled 1
+         text "5"
+         font "gui/fonts/sdf_MetronBook24"
+         "exact text" 1
+         "exact text size" 22
+         "size to text h" 0
+         "size to text v" 0
+         "text halign" center
+         "text valign" center
+        }
+       }
+      }
+      PanelWidgetClass Key6 {
+       visible 1
+       ignorepointer 0
+       clipchildren 0
+       color 0.149 0.149 0.149 1
+       position 224 286
+       size 92 52
+       halign left_ref
+       valign top_ref
+       hexactpos 1
+       vexactpos 1
+       hexactsize 1
+       vexactsize 1
+       scaled 1
+       style rover_sim_colorable
+       {
+        TextWidgetClass Key6Label {
+         visible 1
+         ignorepointer 1
+         color 0.9098 0.902 0.8824 1
+         position 0 0
+         size 1 1
+         halign left_ref
+         valign center_ref
+         hexactpos 0
+         vexactpos 0
+         hexactsize 0
+         vexactsize 0
+         scaled 1
+         text "6"
+         font "gui/fonts/sdf_MetronBook24"
+         "exact text" 1
+         "exact text size" 22
+         "size to text h" 0
+         "size to text v" 0
+         "text halign" center
+         "text valign" center
+        }
+       }
+      }
+      PanelWidgetClass Key7 {
+       visible 1
+       ignorepointer 0
+       clipchildren 0
+       color 0.149 0.149 0.149 1
+       position 24 342
+       size 92 52
+       halign left_ref
+       valign top_ref
+       hexactpos 1
+       vexactpos 1
+       hexactsize 1
+       vexactsize 1
+       scaled 1
+       style rover_sim_colorable
+       {
+        TextWidgetClass Key7Label {
+         visible 1
+         ignorepointer 1
+         color 0.9098 0.902 0.8824 1
+         position 0 0
+         size 1 1
+         halign left_ref
+         valign center_ref
+         hexactpos 0
+         vexactpos 0
+         hexactsize 0
+         vexactsize 0
+         scaled 1
+         text "7"
+         font "gui/fonts/sdf_MetronBook24"
+         "exact text" 1
+         "exact text size" 22
+         "size to text h" 0
+         "size to text v" 0
+         "text halign" center
+         "text valign" center
+        }
+       }
+      }
+      PanelWidgetClass Key8 {
+       visible 1
+       ignorepointer 0
+       clipchildren 0
+       color 0.149 0.149 0.149 1
+       position 124 342
+       size 92 52
+       halign left_ref
+       valign top_ref
+       hexactpos 1
+       vexactpos 1
+       hexactsize 1
+       vexactsize 1
+       scaled 1
+       style rover_sim_colorable
+       {
+        TextWidgetClass Key8Label {
+         visible 1
+         ignorepointer 1
+         color 0.9098 0.902 0.8824 1
+         position 0 0
+         size 1 1
+         halign left_ref
+         valign center_ref
+         hexactpos 0
+         vexactpos 0
+         hexactsize 0
+         vexactsize 0
+         scaled 1
+         text "8"
+         font "gui/fonts/sdf_MetronBook24"
+         "exact text" 1
+         "exact text size" 22
+         "size to text h" 0
+         "size to text v" 0
+         "text halign" center
+         "text valign" center
+        }
+       }
+      }
+      PanelWidgetClass Key9 {
+       visible 1
+       ignorepointer 0
+       clipchildren 0
+       color 0.149 0.149 0.149 1
+       position 224 342
+       size 92 52
+       halign left_ref
+       valign top_ref
+       hexactpos 1
+       vexactpos 1
+       hexactsize 1
+       vexactsize 1
+       scaled 1
+       style rover_sim_colorable
+       {
+        TextWidgetClass Key9Label {
+         visible 1
+         ignorepointer 1
+         color 0.9098 0.902 0.8824 1
+         position 0 0
+         size 1 1
+         halign left_ref
+         valign center_ref
+         hexactpos 0
+         vexactpos 0
+         hexactsize 0
+         vexactsize 0
+         scaled 1
+         text "9"
+         font "gui/fonts/sdf_MetronBook24"
+         "exact text" 1
+         "exact text size" 22
+         "size to text h" 0
+         "size to text v" 0
+         "text halign" center
+         "text valign" center
+        }
+       }
+      }
+      PanelWidgetClass KeyClear {
+       visible 1
+       ignorepointer 0
+       clipchildren 0
+       color 0.149 0.149 0.149 1
+       position 24 398
+       size 92 52
+       halign left_ref
+       valign top_ref
+       hexactpos 1
+       vexactpos 1
+       hexactsize 1
+       vexactsize 1
+       scaled 1
+       style rover_sim_colorable
+       {
+        TextWidgetClass KeyClearLabel {
+         visible 1
+         ignorepointer 1
+         color 0.549 0.5412 0.5216 1
+         position 0 0
+         size 1 1
+         halign left_ref
+         valign center_ref
+         hexactpos 0
+         vexactpos 0
+         hexactsize 0
+         vexactsize 0
+         scaled 1
+         text "Clear"
+         font "gui/fonts/sdf_MetronBook24"
+         "exact text" 1
+         "exact text size" 15
+         "size to text h" 0
+         "size to text v" 0
+         "text halign" center
+         "text valign" center
+        }
+       }
+      }
+      PanelWidgetClass Key0 {
+       visible 1
+       ignorepointer 0
+       clipchildren 0
+       color 0.149 0.149 0.149 1
+       position 124 398
+       size 92 52
+       halign left_ref
+       valign top_ref
+       hexactpos 1
+       vexactpos 1
+       hexactsize 1
+       vexactsize 1
+       scaled 1
+       style rover_sim_colorable
+       {
+        TextWidgetClass Key0Label {
+         visible 1
+         ignorepointer 1
+         color 0.9098 0.902 0.8824 1
+         position 0 0
+         size 1 1
+         halign left_ref
+         valign center_ref
+         hexactpos 0
+         vexactpos 0
+         hexactsize 0
+         vexactsize 0
+         scaled 1
+         text "0"
+         font "gui/fonts/sdf_MetronBook24"
+         "exact text" 1
+         "exact text size" 22
+         "size to text h" 0
+         "size to text v" 0
+         "text halign" center
+         "text valign" center
+        }
+       }
+      }
+      PanelWidgetClass ConfirmButton {
+       visible 1
+       ignorepointer 0
+       clipchildren 0
+       color 0.8471 0.8275 0.7765 1
+       position 224 398
+       size 92 52
+       halign left_ref
+       valign top_ref
+       hexactpos 1
+       vexactpos 1
+       hexactsize 1
+       vexactsize 1
+       scaled 1
+       style rover_sim_colorable
+       {
+        TextWidgetClass ConfirmButtonLabel {
+         visible 1
+         ignorepointer 1
+         color 0.0706 0.0706 0.0706 1
+         position 0 0
+         size 1 1
+         halign left_ref
+         valign center_ref
+         hexactpos 0
+         vexactpos 0
+         hexactsize 0
+         vexactsize 0
+         scaled 1
+         text "Join"
+         font "gui/fonts/sdf_MetronBook24"
+         "exact text" 1
+         "exact text size" 16
          "size to text h" 0
          "size to text v" 0
          "text halign" center
@@ -271,22 +742,23 @@ FrameWidgetClass rootFrame {
       PanelWidgetClass QuitButton {
        visible 1
        ignorepointer 0
-       color 0.1 0.1 0.1 0.7
-       position 0 0.22
-       size 1 0.22
+       clipchildren 0
+       color 0 0 0 0
+       position 0 454
+       size 100 28
        halign center_ref
        valign top_ref
-       hexactpos 0
-       vexactpos 0
-       hexactsize 0
-       vexactsize 0
+       hexactpos 1
+       vexactpos 1
+       hexactsize 1
+       vexactsize 1
        scaled 1
        style rover_sim_colorable
        {
         TextWidgetClass QuitButtonLabel {
          visible 1
          ignorepointer 1
-         color 1 1 1 1
+         color 0.549 0.5412 0.5216 1
          position 0 0
          size 1 1
          halign left_ref
@@ -296,10 +768,10 @@ FrameWidgetClass rootFrame {
          hexactsize 0
          vexactsize 0
          scaled 1
-         text "exit"
-         font "gui/fonts/sdf_MetronLight24"
-         "exact text" 0
-         text_proportion 0.58
+         text "Quit game"
+         font "gui/fonts/sdf_MetronBook24"
+         "exact text" 1
+         "exact text size" 14
          "size to text h" 0
          "size to text v" 0
          "text halign" center
@@ -307,50 +779,26 @@ FrameWidgetClass rootFrame {
         }
        }
       }
-      TextWidgetClass QuitWarningLabel {
-       visible 0
-       ignorepointer 1
-       clipchildren 0
-       color 0.9373 0.1451 0.1451 1
-       position 0 0.44
-       size 0.98 0.24
-       halign center_ref
-       valign top_ref
-       hexactpos 0
-       vexactpos 0
-       hexactsize 0
-       vexactsize 0
-       scaled 1
-       text "Captcha is mandatory, exiting will be logged\nand reported to server owner."
-       font "gui/fonts/sdf_MetronBook24"
-       "exact text" 0
-       text_proportion 0.36
-       "size to text h" 0
-       "size to text v" 0
-       "text halign" center
-       "text valign" center
-       "shadow size" 3
-       "shadow color" 0 0 0 1
-      }
       PanelWidgetClass QuitConfirmButton {
        visible 0
        ignorepointer 0
-       color 0.1 0.1 0.1 0.7
-       position 0 0.80
-       size 0.266 0.182
-       halign center_ref
+       clipchildren 0
+       color 0.149 0.149 0.149 1
+       position 24 454
+       size 92 28
+       halign right_ref
        valign top_ref
-       hexactpos 0
-       vexactpos 0
-       hexactsize 0
-       vexactsize 0
+       hexactpos 1
+       vexactpos 1
+       hexactsize 1
+       vexactsize 1
        scaled 1
        style rover_sim_colorable
        {
         TextWidgetClass QuitConfirmButtonLabel {
          visible 1
          ignorepointer 1
-         color 1 1 1 1
+         color 0.9412 0.3216 0.302 1
          position 0 0
          size 1 1
          halign left_ref
@@ -360,10 +808,68 @@ FrameWidgetClass rootFrame {
          hexactsize 0
          vexactsize 0
          scaled 1
-         text "confirm"
-         font "gui/fonts/sdf_MetronLight24"
-         "exact text" 0
-         text_proportion 0.58
+         text "Quit anyway"
+         font "gui/fonts/sdf_MetronBook24"
+         "exact text" 1
+         "exact text size" 14
+         "size to text h" 0
+         "size to text v" 0
+         "text halign" center
+         "text valign" center
+        }
+       }
+      }
+     }
+    }
+    PanelWidgetClass JoiningBar {
+     visible 0
+     ignorepointer 1
+     clipchildren 0
+     color 0.8471 0.8275 0.7765 0.38
+     position 0 0
+     size 144 38
+     halign center_ref
+     valign center_ref
+     hexactpos 1
+     vexactpos 1
+     hexactsize 1
+     vexactsize 1
+     scaled 1
+     style rover_sim_colorable
+     {
+      PanelWidgetClass JoiningBarFill {
+       visible 1
+       ignorepointer 1
+       clipchildren 0
+       color 0.0549 0.0549 0.0549 1
+       position 1 1
+       size 142 36
+       halign left_ref
+       valign top_ref
+       hexactpos 1
+       vexactpos 1
+       hexactsize 1
+       vexactsize 1
+       scaled 1
+       style rover_sim_colorable
+       {
+        TextWidgetClass JoiningBarLabel {
+         visible 1
+         ignorepointer 1
+         color 0.8471 0.8275 0.7765 1
+         position 0 0
+         size 1 1
+         halign left_ref
+         valign center_ref
+         hexactpos 0
+         vexactpos 0
+         hexactsize 0
+         vexactsize 0
+         scaled 1
+         text "Joining..."
+         font "gui/fonts/sdf_MetronBook24"
+         "exact text" 1
+         "exact text size" 15
          "size to text h" 0
          "size to text v" 0
          "text halign" center
